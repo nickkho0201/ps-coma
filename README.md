@@ -14,11 +14,11 @@ irm https://raw.githubusercontent.com/nickkho0201/ps-coma/main/coma.ps1 | iex
 
 ## Независимый запуск инструментов
 
-### Активация Windows и Office
+### Активация Windows и Office (MAS)
 
 Команда загружает и сразу запускает [Microsoft Activation Scripts (MAS)](https://github.com/massgravel/Microsoft-Activation-Scripts) — сторонний инструмент для активации Windows и Microsoft Office. После запуска открывается интерактивное меню, в котором можно выбрать способ активации или открыть инструменты диагностики.
 
-Запуск из PowerShell
+В PS-COMA выберите пункт `02`. Для независимого запуска из PowerShell:
 
 ```powershell
 irm https://get.activated.win | iex

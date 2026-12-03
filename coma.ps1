@@ -4,6 +4,10 @@
             Label = 'Предупреждение перенаправления RDP'
             Uri   = 'https://raw.githubusercontent.com/nickkho0201/ps-coma/main/Toggle-RedirectionWarningDialogVersion.ps1'
         }
+        @{
+            Label = 'Активация Windows и Office (MAS)'
+            Uri   = 'https://get.activated.win'
+        }
     )
 
     function Show-ComaMenu($selection, $width) {
