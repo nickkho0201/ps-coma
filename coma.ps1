@@ -12,6 +12,10 @@
             Label = 'MakuTweaker (portable)'
             Uri   = 'https://raw.githubusercontent.com/nickkho0201/ps-coma/main/Invoke-MakuTweaker.ps1'
         }
+        @{
+            Label = 'CrystalDiskInfo (portable)'
+            Uri   = 'https://raw.githubusercontent.com/nickkho0201/ps-coma/main/Invoke-CrystalDiskInfo.ps1'
+        }
     )
 
     # Read the current user's accent color without changing any Windows settings.
