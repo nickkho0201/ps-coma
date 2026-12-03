@@ -102,9 +102,14 @@ param(
         [IO.File]::WriteAllText($tempFile, $toggle.ToString(), [Text.UTF8Encoding]::new($true))
         [IO.File]::Move($tempFile, $tempScript)
         & $tempScript
+        $exitCode = $LASTEXITCODE
     }
     finally {
         [IO.File]::Delete($tempFile)
         [IO.File]::Delete($tempScript)
+    }
+    if ($exitCode -ne 0) {
+        # Report failure without exiting the caller's PowerShell when loaded through iex.
+        Write-Error "Скрипт завершился с кодом $exitCode."
     }
 } $PSCommandPath $ElevationRequested
