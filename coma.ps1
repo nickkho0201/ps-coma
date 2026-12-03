@@ -8,6 +8,10 @@
             Label = 'Активация Windows и Office (MAS)'
             Uri   = 'https://get.activated.win'
         }
+        @{
+            Label = 'MakuTweaker (portable)'
+            Uri   = 'https://raw.githubusercontent.com/nickkho0201/ps-coma/main/Invoke-MakuTweaker.ps1'
+        }
     )
 
     # Read the current user's accent color without changing any Windows settings.

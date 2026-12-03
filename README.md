@@ -24,6 +24,18 @@ irm https://raw.githubusercontent.com/nickkho0201/ps-coma/main/coma.ps1 | iex
 irm https://get.activated.win | iex
 ```
 
+### MakuTweaker (portable)
+
+Загрузчик получает последний стабильный релиз [MakuTweaker](https://github.com/MarkAdderly/MakuTweaker) через GitHub API, выбирает официальный portable ZIP, проверяет его SHA-256 по метаданным релиза и распаковывает во временный каталог. Приложение запускается через Windows Shell, поэтому UAC запрашивает сама MakuTweaker, а не хаб. После закрытия приложения временный каталог с архивом и распакованными файлами обычно удаляется. Если загрузчик не может безопасно подтвердить завершение (например, не удалось получить полный путь или сеанс процесса), он оставляет каталог и выводит его путь.
+
+Требуется установленный совместимый **.NET Desktop Runtime x64** (для текущего релиза — .NET 8). Если совместимый Runtime не найден, загрузчик выводит диагностическое сообщение и ссылку на официальную страницу Microsoft, не устанавливая ничего самостоятельно. Настройки MakuTweaker в AppData и изменения, внесённые через приложение, не удаляются. На момент проверки .NET 8 уже не поддерживается Microsoft, поэтому загрузчик предупреждает об этом.
+
+В PS-COMA выберите пункт `03`. Для независимого запуска из PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/nickkho0201/ps-coma/main/Invoke-MakuTweaker.ps1 | iex
+```
+
 ### Переключение параметра предупреждения RDP
 
 [Toggle-RedirectionWarningDialogVersion.ps1](./Toggle-RedirectionWarningDialogVersion.ps1) проверяет параметр `RedirectionWarningDialogVersion` в разделе `HKLM\Software\Policies\Microsoft\Windows NT\Terminal Services\Client`. Если параметра нет, скрипт создаёт его как `REG_DWORD` со значением `1`. Если параметр есть, скрипт предлагает подтвердить его удаление. При необходимости Windows запрашивает права администратора через UAC.
